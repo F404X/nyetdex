@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nyetdex</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="top">
+    <h1 class="brand"><img src="icons/icon.svg" alt="">Nyetdex</h1>
+    <div class="langs" role="radiogroup" data-i18n-label="language">
+      <label><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
+      <label><input type="radio" name="lang" value="ru" aria-label="Русский"><span>RU</span></label>
+    </div>
+  </header>
+
+  <section class="route" id="route" aria-live="polite"><p id="route-label"></p><strong id="route-target"></strong></section>
+
+  <section class="notice" id="opera" hidden>
+    <h2 data-i18n="operaTitle"></h2>
+    <p data-i18n="operaText"></p>
+    <div class="actions">
+      <button class="button button--primary" id="opera-open" type="button" data-i18n="operaOpen"></button>
+      <button class="button" id="opera-done" type="button" data-i18n="operaDone"></button>
+    </div>
+  </section>
+
+  <main>
+    <label class="row">
+      <span><b data-i18n="redirect"></b><small data-i18n="redirectHint"></small></span>
+      <input class="switch" id="redirect" type="checkbox" role="switch">
+    </label>
+    <fieldset class="engines" id="engines">
+      <legend data-i18n="engine"></legend>
+      <div class="engines__list" id="engine-list"></div>
+      <form class="custom" id="custom" novalidate hidden>
+        <label for="custom-url" data-i18n="customLabel"></label>
+        <div>
+          <input id="custom-url" type="url" placeholder="https://example.com/?q=%s" autocomplete="off" spellcheck="false" aria-describedby="custom-error">
+          <button class="button" type="submit" data-i18n="save"></button>
+        </div>
+        <p class="error" id="custom-error" role="alert" data-i18n="customError" hidden></p>
+      </form>
+    </fieldset>
+    <label class="row">
+      <span><b data-i18n="blockAll"></b><small data-i18n="blockHint"></small></span>
+      <input class="switch" id="blockAll" type="checkbox" role="switch">
+    </label>
+  </main>
+  <p class="error" id="save-error" role="alert" data-i18n="saveFailed" hidden></p>
+
+  <footer class="foot"><button class="button" id="test" type="button" data-i18n="test"></button></footer>
+</body>
+</html>
